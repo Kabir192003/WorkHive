@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
+import { personName, initials, avatarTint } from '../lib/jobCopy';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -49,7 +50,8 @@ const Messages = () => {
         // it lands on the profile and moves the score, same as it would if
         // someone else on the other end of this thread had accepted it.
         if (status === 'accepted' && user && active) {
-            const [byName, byRole] = active.counterpart_name.split(/,(.+)/).map((s) => s?.trim());
+            const [rawName, byRole] = active.counterpart_name.split(/,(.+)/).map((s) => s?.trim());
+            const byName = byRole ? personName(active.counterpart_name).name : rawName;
             await supabase.from('endorsements_received').insert({
                 profile_id: user.id,
                 quote: `Happy to vouch for this — we worked closely on ${active.counterpart_subtitle}.`,
@@ -83,10 +85,10 @@ const Messages = () => {
                 </div>
                 {threads.map((th) => (
                     <div key={th.id} onClick={() => setActiveId(th.id)} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px 18px', borderBottom: '1px solid #F4F4F5', cursor: 'pointer', background: th.id === activeId ? '#FCFAF3' : '#FFFFFF' }}>
-                        <div style={{ width: 34, height: 34, borderRadius: '50%', background: '#EDEDEF', flex: 'none' }} />
+                        <div aria-hidden="true" style={{ width: 34, height: 34, borderRadius: '50%', background: avatarTint(personName(th.counterpart_name).name), display: 'grid', placeItems: 'center', fontSize: 11.5, fontWeight: 700, color: '#2C2F35', flex: 'none' }}>{initials(personName(th.counterpart_name).name)}</div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                                <div style={{ fontSize: 12.5, fontWeight: 600 }}>{th.counterpart_name}</div>
+                                <div style={{ fontSize: 12.5, fontWeight: 600 }}>{personName(th.counterpart_name).name}</div>
                                 <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: '#9A9CA1' }}>{timeAgo(th.created_at)}</div>
                             </div>
                             <div style={{ fontSize: 11.5, color: '#6B6E75', marginTop: 3, lineHeight: 1.4 }}>{th.messages?.[0]?.body || th.counterpart_subtitle}</div>
@@ -101,9 +103,9 @@ const Messages = () => {
                 {active ? (
                     <>
                         <div style={{ padding: '20px 26px', borderBottom: '1px solid #E7E7EA', display: 'flex', alignItems: 'center', gap: 12 }}>
-                            <div style={{ width: 40, height: 40, borderRadius: '50%', background: '#EDEDEF' }} />
+                            <div aria-hidden="true" style={{ width: 40, height: 40, borderRadius: '50%', background: avatarTint(personName(active.counterpart_name).name), display: 'grid', placeItems: 'center', fontSize: 13, fontWeight: 700, color: '#2C2F35' }}>{initials(personName(active.counterpart_name).name)}</div>
                             <div style={{ flex: 1 }}>
-                                <div style={{ fontSize: 15, fontWeight: 700 }}>{active.counterpart_name}</div>
+                                <div style={{ fontSize: 15, fontWeight: 700 }}>{personName(active.counterpart_name).name}</div>
                                 <div style={{ fontSize: 11.5, color: '#6B6E75', marginTop: 2 }}>{active.counterpart_subtitle}</div>
                             </div>
                         </div>

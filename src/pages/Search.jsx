@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { jobBlurb } from '../lib/jobCopy';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -22,7 +23,7 @@ const Search = () => {
     const [facetOpen, setFacetOpen] = useState(null);
     const [assisted, setAssisted] = useState(false);
     const [matches, setMatches] = useState(() => Object.fromEntries(MATCH_TOGGLE_LABELS.map((l) => [l, true])));
-    const [heroQuery, setHeroQuery] = useState({ title: 'Product Designer', location: '', industry: '' });
+    const [heroQuery, setHeroQuery] = useState({ title: '', location: '', industry: '' });
     const [appliedQuery, setAppliedQuery] = useState({ title: '', location: '', industry: '' });
     const [endorsementJob, setEndorsementJob] = useState(null);
 
@@ -74,7 +75,12 @@ const Search = () => {
             list = list.filter((j) => values.includes(j[field]));
         }
         const q = (s) => (s || '').trim().toLowerCase();
-        if (q(appliedQuery.title)) list = list.filter((j) => j.title.toLowerCase().includes(q(appliedQuery.title)));
+        if (q(appliedQuery.title)) {
+            const words = q(appliedQuery.title).split(/\s+/);
+            const hay = (j) => [j.title, j.job_function, j.designation, j.industry, jobBlurb(j), (j.skills || []).join(' ')].join(' ').toLowerCase();
+            const exact = list.filter((j) => j.title.toLowerCase().includes(q(appliedQuery.title)));
+            list = exact.length ? exact : list.filter((j) => words.every((w) => hay(j).includes(w)));
+        }
         if (q(appliedQuery.location)) list = list.filter((j) => (j.location || '').toLowerCase().includes(q(appliedQuery.location)));
         if (q(appliedQuery.industry)) list = list.filter((j) => (j.industry || '').toLowerCase().includes(q(appliedQuery.industry)));
         if (assisted) {
@@ -156,27 +162,27 @@ const Search = () => {
                 {/* hero search band */}
                 <div style={{ position: 'relative', padding: '26px 28px 30px', background: 'linear-gradient(100deg, #F58A0B 0%, #FDB515 46%, #FFCB3D 100%)', overflow: 'hidden' }}>
                     <div style={{ position: 'relative', fontSize: 20, fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.01em', marginBottom: 16, textShadow: '0 1px 2px rgba(120,70,0,0.18)' }}>Explore opportunities in the emerging talent hubs</div>
-                    <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) 148px', background: '#FFFDF6', borderRadius: 4, boxShadow: '0 6px 18px rgba(140,84,0,0.18)', overflow: 'hidden' }}>
+                    <form role="search" onSubmit={(e) => { e.preventDefault(); submitHeroSearch(); }} className="wh-searchbar" style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) 148px', background: '#FFFDF6', borderRadius: 4, boxShadow: '0 6px 18px rgba(140,84,0,0.18)', overflow: 'hidden' }}>
                         <label style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '14px 16px', borderRight: '1px solid #EFE7D4' }}>
                             <span style={{ color: '#B98A2E', fontSize: 12 }}>⌕</span>
-                            <input value={heroQuery.title} onChange={(e) => setHeroQuery((q) => ({ ...q, title: e.target.value }))} style={{ border: 0, outline: 'none', background: 'none', width: '100%', fontSize: 13.5, fontWeight: 500 }} />
+                            <input aria-label="Job title or keyword" placeholder="Job title or keyword" value={heroQuery.title} onChange={(e) => setHeroQuery((q) => ({ ...q, title: e.target.value }))} style={{ border: 0, outline: 'none', background: 'none', width: '100%', fontSize: 13.5, fontWeight: 500 }} />
                         </label>
                         <label style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '14px 16px', borderRight: '1px solid #EFE7D4' }}>
                             <span style={{ color: '#B98A2E', fontSize: 12 }}>⌕</span>
-                            <input placeholder="State or Country" value={heroQuery.location} onChange={(e) => setHeroQuery((q) => ({ ...q, location: e.target.value }))} style={{ border: 0, outline: 'none', background: 'none', width: '100%', fontSize: 13.5 }} />
+                            <input aria-label="State or country" placeholder="State or Country" value={heroQuery.location} onChange={(e) => setHeroQuery((q) => ({ ...q, location: e.target.value }))} style={{ border: 0, outline: 'none', background: 'none', width: '100%', fontSize: 13.5 }} />
                         </label>
                         <label style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '14px 16px', borderRight: '1px solid #EFE7D4' }}>
                             <span style={{ color: '#B98A2E', fontSize: 12 }}>⌕</span>
-                            <input placeholder="Industry" value={heroQuery.industry} onChange={(e) => setHeroQuery((q) => ({ ...q, industry: e.target.value }))} style={{ border: 0, outline: 'none', background: 'none', width: '100%', fontSize: 13.5 }} />
+                            <input aria-label="Industry" placeholder="Industry" value={heroQuery.industry} onChange={(e) => setHeroQuery((q) => ({ ...q, industry: e.target.value }))} style={{ border: 0, outline: 'none', background: 'none', width: '100%', fontSize: 13.5 }} />
                         </label>
-                        <button onClick={submitHeroSearch} style={{ border: 0, background: '#23262C', color: '#FFFFFF', fontSize: 13.5, fontWeight: 600, cursor: 'pointer' }}>Search</button>
-                    </div>
+                        <button type="submit" style={{ border: 0, background: '#23262C', color: '#FFFFFF', fontSize: 13.5, fontWeight: 600, cursor: 'pointer', minHeight: 48 }}>Search</button>
+                    </form>
                 </div>
 
                 {/* results header */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', padding: '20px 28px 4px' }}>
                     <div>
-                        <div style={{ fontSize: 17, fontWeight: 700 }}>{appliedQuery.title || 'All roles'}</div>
+                        <div style={{ fontSize: 17, fontWeight: 700 }}>{appliedQuery.title ? `Roles matching “${appliedQuery.title}”` : 'All roles'}</div>
                         <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, color: '#7A7D84', marginTop: 4, letterSpacing: '0.06em' }}>{loading ? 'LOADING…' : resultsMeta}</div>
                     </div>
                     <div style={{ flex: 1, minWidth: 12 }} />
@@ -208,12 +214,12 @@ const Search = () => {
                                     <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#8C8F96', marginTop: 5, letterSpacing: '0.06em' }}>{j.posted_label}</div>
                                 </div>
                                 <div style={{ display: 'flex', gap: 6, flex: 'none' }}>
-                                    <span onClick={() => navigate(`/job/${j.id}`)} title="Open" style={{ width: 26, height: 24, border: '1px solid #E7E7EA', borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 10, color: '#8C8F96', cursor: 'pointer' }}>‹›</span>
-                                    <span onClick={(e) => toggleSave(j, e)} title="Save" style={{ width: 26, height: 24, border: '1px solid #E7E7EA', borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 11, cursor: 'pointer', background: savedIds.has(j.id) ? '#FFF3D6' : 'transparent', color: savedIds.has(j.id) ? '#B98A2E' : '#8C8F96' }}>⚑</span>
-                                    <span onClick={(e) => dismissJob(j, e)} title="Dismiss" style={{ width: 26, height: 24, border: '1px solid #E7E7EA', borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 11, color: '#8C8F96', cursor: 'pointer' }}>✕</span>
+                                    <button type="button" onClick={() => navigate(`/job/${j.id}`)} title="Open" aria-label={`Open ${j.title}`} style={{ background: '#FFFFFF', width: 36, height: 36, border: '1px solid #E7E7EA', borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 10, color: '#8C8F96', cursor: 'pointer' }}>‹›</button>
+                                    <button type="button" onClick={(e) => toggleSave(j, e)} title="Save" aria-label={savedIds.has(j.id) ? `Unsave ${j.title}` : `Save ${j.title}`} aria-pressed={savedIds.has(j.id)} style={{ width: 36, height: 36, border: '1px solid #E7E7EA', borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 11, cursor: 'pointer', background: savedIds.has(j.id) ? '#FFF3D6' : 'transparent', color: savedIds.has(j.id) ? '#B98A2E' : '#8C8F96' }}>⚑</button>
+                                    <button type="button" onClick={(e) => dismissJob(j, e)} title="Dismiss" aria-label={`Dismiss ${j.title}`} style={{ background: '#FFFFFF', width: 36, height: 36, border: '1px solid #E7E7EA', borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 11, color: '#8C8F96', cursor: 'pointer' }}>✕</button>
                                 </div>
                             </div>
-                            <div style={{ fontSize: 12.5, lineHeight: 1.6, color: '#4B4E55' }}>{j.blurb}</div>
+                            <div style={{ fontSize: 12.5, lineHeight: 1.6, color: '#4B4E55' }}>{jobBlurb(j)}</div>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                                 {(j.skills || []).map((sk) => (
                                     <span key={sk} style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: '0.04em', color: '#55585F', background: '#F4F4F5', border: '1px solid #E7E7EA', padding: '4px 8px', borderRadius: 2 }}>{sk}</span>
@@ -233,7 +239,7 @@ const Search = () => {
                     {!loading && filteredJobs.length === 0 && (
                         <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px 0', color: '#8C8F96' }}>
                             <div style={{ fontSize: 14, fontWeight: 600, color: '#4B4E55' }}>No roles match your filters</div>
-                            <div style={{ fontSize: 12.5, marginTop: 6 }}>Try clearing a facet in the refine panel.</div>
+                            <div style={{ fontSize: 12.5, marginTop: 6 }}>Try a broader keyword, or clear a facet in the refine panel.</div>
                             <a href="#0" onClick={(e) => { e.preventDefault(); clearFacets(); }} style={{ display: 'inline-block', marginTop: 12, fontSize: 12.5 }}>Clear filters</a>
                         </div>
                     )}

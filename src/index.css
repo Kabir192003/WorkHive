@@ -15,3 +15,6 @@ input, select, button { font-family: inherit; font-size: inherit; color: inherit
 input::placeholder { color: #A7A9AE; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #CFCFD3; border-radius: 8px; }
+
+/* Narrow laptops: the account shortcuts drop their labels (icons keep a title) so the bar never scrolls sideways */
+@media (max-width: 1180px) { .wh-toplabel { display: none; } }

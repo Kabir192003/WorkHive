@@ -58,19 +58,19 @@ const Chrome = () => {
                         <div style={{ width: 1, height: 20, background: '#DCDCDF', flex: 'none' }} />
                         <div onClick={() => navigate('/profile')} title="Your profile" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px 5px 5px', borderRadius: 999, cursor: 'pointer' }}>
                             <span style={{ width: 22, height: 22, borderRadius: '50%', background: AMBER, color: '#241A00', fontSize: 10.5, fontWeight: 700, display: 'grid', placeItems: 'center', flex: 'none' }}>{initial}</span>
-                            <span style={{ fontSize: 11, color: '#4B4E55', fontWeight: 500, whiteSpace: 'nowrap' }}>Profile</span>
+                            <span className="wh-toplabel" style={{ fontSize: 11, color: '#4B4E55', fontWeight: 500, whiteSpace: 'nowrap' }}>Profile</span>
                         </div>
                         <div onClick={() => navigate('/messages')} title="Messages" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px 5px 5px', borderRadius: 999, cursor: 'pointer' }}>
                             <span style={{ width: 22, height: 22, borderRadius: '50%', border: '1px solid #D5D5D9', background: '#FFFFFF', display: 'grid', placeItems: 'center', fontSize: 10, color: '#6B7280', flex: 'none' }}>✦</span>
-                            <span style={{ fontSize: 11, color: '#4B4E55', fontWeight: 500, whiteSpace: 'nowrap' }}>Messages</span>
+                            <span className="wh-toplabel" style={{ fontSize: 11, color: '#4B4E55', fontWeight: 500, whiteSpace: 'nowrap' }}>Messages</span>
                         </div>
                         <div onClick={() => navigate('/onboarding')} title="Set up your profile" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px 5px 5px', borderRadius: 999, cursor: 'pointer' }}>
                             <span style={{ width: 22, height: 22, borderRadius: '50%', border: '1px solid #D5D5D9', background: '#FFFFFF', display: 'grid', placeItems: 'center', fontSize: 10, color: '#6B7280', flex: 'none' }}>◉</span>
-                            <span style={{ fontSize: 11, color: '#4B4E55', fontWeight: 500, whiteSpace: 'nowrap' }}>Onboarding</span>
+                            <span className="wh-toplabel" style={{ fontSize: 11, color: '#4B4E55', fontWeight: 500, whiteSpace: 'nowrap' }}>Onboarding</span>
                         </div>
                         <div onClick={() => navigate('/settings')} title="Settings" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px 5px 5px', borderRadius: 999, cursor: 'pointer' }}>
                             <span style={{ width: 22, height: 22, borderRadius: '50%', border: '1px solid #D5D5D9', background: '#FFFFFF', display: 'grid', placeItems: 'center', fontSize: 10, color: '#6B7280', flex: 'none' }}>⚙</span>
-                            <span style={{ fontSize: 11, color: '#4B4E55', fontWeight: 500, whiteSpace: 'nowrap' }}>Settings</span>
+                            <span className="wh-toplabel" style={{ fontSize: 11, color: '#4B4E55', fontWeight: 500, whiteSpace: 'nowrap' }}>Settings</span>
                         </div>
                         {user && (
                             <button onClick={() => { signOut(); navigate('/'); }} title="Sign out" style={{ border: 0, background: 'transparent', color: '#8C8F96', fontSize: 10.5, fontWeight: 500, padding: '5px 8px', cursor: 'pointer' }}>Sign out</button>
@@ -80,9 +80,9 @@ const Chrome = () => {
 
                 {/* logo + section nav */}
                 <div style={{ display: 'flex', alignItems: 'stretch', borderBottom: '1px solid #E3E3E6', position: 'relative', zIndex: 3 }}>
-                    <div style={{ width: 128, flex: 'none', position: 'relative' }}>
-                        <Link to="/" style={{ position: 'absolute', top: -46, left: 22, width: 84, padding: '12px 8px 10px', background: 'linear-gradient(160deg, #FFC02E 0%, #F79E1B 55%, #EE7D0E 100%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, boxShadow: '0 8px 18px rgba(214,132,10,0.28)', cursor: 'pointer', textDecoration: 'none' }}>
-                            <svg viewBox="0 0 48 34" width="42" height="30" aria-label="Work Hive">
+                    <div style={{ flex: 'none', position: 'relative', display: 'flex', alignItems: 'center', paddingLeft: 22 }}>
+                        <Link to="/" aria-label="Work Hive home" style={{ padding: '8px 12px', background: 'linear-gradient(160deg, #FFC02E 0%, #F79E1B 55%, #EE7D0E 100%)', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 3, cursor: 'pointer', textDecoration: 'none' }}>
+                            <svg viewBox="0 0 48 40" width="26" height="22" aria-hidden="true">
                                 <polygon points="4,2 16,2 10,13" fill="#FFFFFF" />
                                 <polygon points="18,2 30,2 24,13" fill="#FFFFFF" />
                                 <polygon points="32,2 44,2 38,13" fill="#FFFFFF" />

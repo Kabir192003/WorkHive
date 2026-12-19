@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { personName } from '../lib/jobCopy';
 import { useAuth } from '../context/AuthContext';
 
 const STATUS_STYLE = {
@@ -39,7 +40,7 @@ const Dashboard = () => {
 
             const activityItems = [
                 ...(endorsed || []).map((e) => ({ who: e.by_name, act: 'endorsed you', detail: e.by_role, when: e.created_at, state: 'Complete', color: '#2E7D53', bg: '#EAF6EF' })),
-                ...(threads || []).map((t) => ({
+                ...(threads || []).map((t) => ({ ...t, ...(({ name, subtitle }) => ({ counterpart_name: name, counterpart_subtitle: subtitle }))(personName(t.counterpart_name, t.counterpart_subtitle)) })).map((t) => ({
                     who: t.counterpart_name,
                     act: t.type === 'endorsement' ? (t.status === 'accepted' ? 'accepted your request' : t.status === 'declined' ? 'declined your request' : 'was asked to endorse') : 'sent a message',
                     detail: t.counterpart_subtitle,
@@ -112,7 +113,7 @@ const Dashboard = () => {
                     {activity.length === 0 && !loading && <div style={{ padding: '20px 0', fontSize: 12.5, color: '#8C8F96' }}>No activity yet — apply to a role or request an endorsement to get started.</div>}
                     {activity.map((a, i) => (
                         <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '13px 0', borderTop: '1px solid #F4F4F5' }}>
-                            <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#EDEDEF', flex: 'none' }} />
+                            <div aria-hidden="true" style={{ width: 32, height: 32, borderRadius: '50%', background: ['#FFE9B8', '#DDEBFF', '#E3F4E9', '#F6E1F0'][(a.who || '').length % 4], color: '#2C2F35', display: 'grid', placeItems: 'center', fontSize: 11.5, fontWeight: 700, flex: 'none' }}>{(a.who || '?').split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('')}</div>
                             <div style={{ flex: 1, minWidth: 0 }}>
                                 <div style={{ fontSize: 13 }}><span style={{ fontWeight: 600 }}>{a.who}</span> {a.act}</div>
                                 <div style={{ fontSize: 11.5, color: '#6B6E75', marginTop: 2 }}>{a.detail}</div>

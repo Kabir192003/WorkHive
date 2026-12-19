@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { jobBlurb } from '../lib/jobCopy';
 import { useAuth } from '../context/AuthContext';
 import EndorsementModal from '../components/EndorsementModal';
 
@@ -55,7 +56,7 @@ const JobDetail = () => {
                         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                             {(job.skills || []).map((sk) => <span key={sk} style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: '0.04em', color: '#55585F', background: '#F4F4F5', border: '1px solid #E7E7EA', padding: '5px 9px', borderRadius: 2 }}>{sk}</span>)}
                         </div>
-                        <div style={{ fontSize: 13, lineHeight: 1.75, color: '#4B4E55', marginTop: 16 }}>{job.blurb}</div>
+                        <div style={{ fontSize: 13, lineHeight: 1.75, color: '#4B4E55', marginTop: 16 }}>{jobBlurb(job)}</div>
                         <div style={{ borderTop: '1px solid #F0F0F2', marginTop: 18, paddingTop: 16 }}>
                             <div style={{ fontSize: 14, fontWeight: 600 }}>What you'll do</div>
                             <ul style={{ margin: '10px 0 0', paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
