@@ -9,9 +9,9 @@ const CURRENCY_CODES = Object.keys(CURRENCY_FX);
 // no submit button, no hidden USD step. Changing any control recomputes
 // the comparison instantly.
 const Cost = () => {
-    const [currency, setCurrency] = useState('AED');
+    const [currency, setCurrency] = useState('EUR');
     const [fromCity, setFromCity] = useState('Bengaluru, India');
-    const [toCity, setToCity] = useState('Dubai, United Arab Emirates');
+    const [toCity, setToCity] = useState('Dublin, Ireland');
 
     const result = useMemo(() => costCompare(fromCity, toCity, currency), [fromCity, toCity, currency]);
     const fromShort = fromCity.split(',')[0];
@@ -85,7 +85,7 @@ const Cost = () => {
                     ))}
                 </section>
 
-                <div style={{ fontSize: 12, color: '#8C8F96' }}>To match your current lifestyle in {toShort}, you'd want a salary of roughly <strong style={{ color: '#2C2F35' }}>{result.salaryToMatch}/year</strong>. Figures are illustrative monthly estimates for a household of three.</div>
+                <div style={{ fontSize: 12, color: '#8C8F96' }}>To match your current lifestyle in {toShort}, you'd want a salary of roughly <strong style={{ color: '#2C2F35' }}>{result.salaryToMatch}/year</strong>. Figures are approximate 2026 monthly costs for one person renting a one-bedroom flat; check current listings before you decide.</div>
             </div>
         </div>
     );

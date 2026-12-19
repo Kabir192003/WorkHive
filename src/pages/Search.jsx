@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { jobBlurb } from '../lib/jobCopy';
+import { jobBlurb, payAndMode } from '../lib/jobCopy';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
@@ -116,7 +116,7 @@ const Search = () => {
     };
 
     const submitHeroSearch = () => setAppliedQuery({ ...heroQuery });
-    const resultsMeta = `${filteredJobs.length} RESULT${filteredJobs.length === 1 ? '' : 'S'} · UAE, KSA, QATAR`;
+    const resultsMeta = `${filteredJobs.length} RESULT${filteredJobs.length === 1 ? '' : 'S'} · IRELAND AND EUROPE`;
 
     return (
         <div className={`wh-search-layout${showFilters ? ' wh-filters-open' : ''}`} style={{ display: 'grid', gridTemplateColumns: '228px minmax(0, 1fr)', alignItems: 'start' }}>
@@ -162,7 +162,7 @@ const Search = () => {
             <div style={{ minWidth: 0 }}>
                 {/* hero search band */}
                 <div style={{ position: 'relative', padding: '26px 28px 30px', background: 'linear-gradient(100deg, #F58A0B 0%, #FDB515 46%, #FFCB3D 100%)', overflow: 'hidden' }}>
-                    <div style={{ position: 'relative', fontSize: 20, fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.01em', marginBottom: 16, textShadow: '0 1px 2px rgba(120,70,0,0.18)' }}>Explore opportunities in the emerging talent hubs</div>
+                    <div style={{ position: 'relative', fontSize: 20, fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.01em', marginBottom: 16, textShadow: '0 1px 2px rgba(120,70,0,0.18)' }}>Find tech roles across Ireland and Europe</div>
                     <form role="search" onSubmit={(e) => { e.preventDefault(); submitHeroSearch(); }} className="wh-searchbar" style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) 148px', background: '#FFFDF6', borderRadius: 4, boxShadow: '0 6px 18px rgba(140,84,0,0.18)', overflow: 'hidden' }}>
                         <label style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '14px 16px', borderRight: '1px solid #EFE7D4' }}>
                             <span style={{ color: '#B98A2E', fontSize: 12 }}>⌕</span>
@@ -187,6 +187,7 @@ const Search = () => {
                     <div>
                         <div style={{ fontSize: 17, fontWeight: 700 }}>{appliedQuery.title ? `Roles matching “${appliedQuery.title}”` : 'All roles'}</div>
                         <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10.5, color: '#7A7D84', marginTop: 4, letterSpacing: '0.06em' }}>{loading ? 'LOADING…' : resultsMeta}</div>
+                        <div style={{ fontSize: 11.5, color: '#8C8F96', marginTop: 4 }}>Work Hive is in beta: employers are onboarding, so current listings are illustrative.</div>
                     </div>
                     <div style={{ flex: 1, minWidth: 12 }} />
                     <div onClick={() => setAssisted((a) => !a)} style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
@@ -215,6 +216,7 @@ const Search = () => {
                                         <span onClick={() => navigate(`/company/${j.company_id}`)} style={{ cursor: 'pointer' }}>{j.company}</span>{' '}<span style={{ color: '#C6C7CB' }}>|</span> {j.location}
                                     </div>
                                     <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#8C8F96', marginTop: 5, letterSpacing: '0.06em' }}>{j.posted_label}</div>
+                                    {payAndMode(j) && <div style={{ fontSize: 12.5, fontWeight: 600, color: '#2C2F35', marginTop: 6 }}>{payAndMode(j)}</div>}
                                 </div>
                                 <div style={{ display: 'flex', gap: 6, flex: 'none' }}>
                                     <button type="button" onClick={() => navigate(`/job/${j.id}`)} title="Open" aria-label={`Open ${j.title}`} style={{ background: '#FFFFFF', width: 36, height: 36, border: '1px solid #E7E7EA', borderRadius: 3, display: 'grid', placeItems: 'center', fontSize: 10, color: '#8C8F96', cursor: 'pointer' }}>‹›</button>

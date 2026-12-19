@@ -14,9 +14,9 @@ const STEPS = [
 ];
 
 const Relocation = () => {
-    const [currency, setCurrency] = useState('AED');
+    const [currency, setCurrency] = useState('EUR');
     const [fromCity, setFromCity] = useState('Bengaluru, India');
-    const [toCity, setToCity] = useState('Dubai, United Arab Emirates');
+    const [toCity, setToCity] = useState('Dublin, Ireland');
 
     const result = useMemo(() => relocationEstimate(fromCity, toCity, currency), [fromCity, toCity, currency]);
 
@@ -53,7 +53,7 @@ const Relocation = () => {
 
                 <section style={{ border: '1px solid #E7E7EA', borderRadius: 5, background: '#FFFFFF', padding: '20px 22px 24px' }}>
                     <div style={{ fontSize: 16, fontWeight: 700 }}>One-off costs, <span style={{ color: '#C07C05' }}>{fromCity.split(',')[0]}</span> to <span style={{ color: '#C07C05' }}>{toCity.split(',')[0]}</span></div>
-                    <div style={{ fontSize: 12.5, lineHeight: 1.65, color: '#5C5F66', marginTop: 8, maxWidth: 800 }}>A household of three, moving on an employer-sponsored permit. What's typically employer-paid is noted per line.</div>
+                    <div style={{ fontSize: 12.5, lineHeight: 1.65, color: '#5C5F66', marginTop: 8, maxWidth: 800 }}>One person moving for a job. Irish permit and registration fees are the published ones; the rest are rough planning figures. What employers often cover is noted per line.</div>
 
                     <div style={{ display: 'flex', alignItems: 'flex-end', gap: 22, flexWrap: 'wrap', margin: '20px 0 4px', paddingBottom: 18, borderBottom: '1px solid #F0F0F2' }}>
                         <div>

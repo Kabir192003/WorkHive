@@ -1,59 +1,76 @@
-// Ported from the original prototype's cost-of-living model. Figures are
-// monthly USD estimates for a household of three; currency conversion and
-// city comparison are computed live, never behind a submit button.
+// Approximate monthly costs in EUR for one person renting a one-bedroom flat, early 2026.
+// Rough planning figures, not quotes: the Cost page says so and points to local sources.
+const C = (country, currency, rent, utilities, groceries, transport, healthcare, dining, phone) =>
+    ({ country, currency, rent, utilities, groceries, transport, healthcare, dining, phone });
+
 export const CITY_COST_DATA = {
-    'Dubai, United Arab Emirates': { country: 'United Arab Emirates', currency: 'AED', rent: 2000, utilities: 210, groceries: 550, transport: 230, schooling: 1200, healthcare: 190, dining: 420, help: 140 },
-    'Abu Dhabi, United Arab Emirates': { country: 'United Arab Emirates', currency: 'AED', rent: 1800, utilities: 200, groceries: 520, transport: 220, schooling: 1100, healthcare: 180, dining: 400, help: 130 },
-    'Riyadh, Saudi Arabia': { country: 'Saudi Arabia', currency: 'SAR', rent: 1400, utilities: 180, groceries: 480, transport: 190, schooling: 900, healthcare: 150, dining: 350, help: 110 },
-    'Doha, Qatar': { country: 'Qatar', currency: 'QAR', rent: 1900, utilities: 190, groceries: 500, transport: 200, schooling: 1050, healthcare: 170, dining: 380, help: 120 },
-    'Kuwait City, Kuwait': { country: 'Kuwait', currency: 'USD', rent: 1300, utilities: 170, groceries: 460, transport: 180, schooling: 850, healthcare: 140, dining: 340, help: 100 },
-    'Manama, Bahrain': { country: 'Bahrain', currency: 'USD', rent: 1100, utilities: 150, groceries: 430, transport: 160, schooling: 800, healthcare: 130, dining: 320, help: 90 },
-    'Singapore, Singapore': { country: 'Singapore', currency: 'SGD', rent: 2600, utilities: 180, groceries: 600, transport: 150, schooling: 1400, healthcare: 220, dining: 450, help: 90 },
-    'Bengaluru, India': { country: 'India', currency: 'INR', rent: 500, utilities: 60, groceries: 250, transport: 70, schooling: 400, healthcare: 80, dining: 150, help: 120 },
-    'Mumbai, India': { country: 'India', currency: 'INR', rent: 700, utilities: 70, groceries: 280, transport: 90, schooling: 500, healthcare: 90, dining: 180, help: 130 },
-    'Delhi, India': { country: 'India', currency: 'INR', rent: 600, utilities: 65, groceries: 260, transport: 80, schooling: 450, healthcare: 85, dining: 160, help: 125 },
-    'Hyderabad, India': { country: 'India', currency: 'INR', rent: 450, utilities: 55, groceries: 230, transport: 65, schooling: 380, healthcare: 75, dining: 140, help: 110 },
-    'London, United Kingdom': { country: 'United Kingdom', currency: 'GBP', rent: 2800, utilities: 240, groceries: 600, transport: 220, schooling: 1600, healthcare: 60, dining: 480, help: 100 },
-    'New York, United States': { country: 'United States', currency: 'USD', rent: 3800, utilities: 260, groceries: 700, transport: 180, schooling: 1800, healthcare: 250, dining: 600, help: 80 },
-    'Toronto, Canada': { country: 'Canada', currency: 'CAD', rent: 2100, utilities: 190, groceries: 520, transport: 150, schooling: 1200, healthcare: 50, dining: 420, help: 70 },
-    'Sydney, Australia': { country: 'Australia', currency: 'AUD', rent: 2400, utilities: 220, groceries: 560, transport: 170, schooling: 1300, healthcare: 120, dining: 440, help: 75 },
+    'Dublin, Ireland': C('Ireland', 'EUR', 2100, 190, 360, 110, 90, 300, 25),
+    'Cork, Ireland': C('Ireland', 'EUR', 1600, 180, 340, 90, 90, 260, 25),
+    'Galway, Ireland': C('Ireland', 'EUR', 1550, 180, 340, 80, 90, 260, 25),
+    'Limerick, Ireland': C('Ireland', 'EUR', 1350, 175, 330, 80, 90, 240, 25),
+    'Waterford, Ireland': C('Ireland', 'EUR', 1200, 170, 320, 70, 90, 220, 25),
+    'Belfast, United Kingdom': C('United Kingdom', 'GBP', 1100, 170, 320, 80, 20, 220, 20),
+    'London, United Kingdom': C('United Kingdom', 'GBP', 2700, 200, 380, 190, 20, 380, 20),
+    'Amsterdam, Netherlands': C('Netherlands', 'EUR', 2000, 200, 380, 100, 140, 320, 20),
+    'Berlin, Germany': C('Germany', 'EUR', 1300, 250, 330, 60, 120, 260, 20),
+    'Munich, Germany': C('Germany', 'EUR', 1600, 250, 350, 60, 120, 300, 20),
+    'Paris, France': C('France', 'EUR', 1500, 170, 380, 90, 60, 330, 20),
+    'Brussels, Belgium': C('Belgium', 'EUR', 1100, 190, 330, 50, 60, 270, 15),
+    'Lisbon, Portugal': C('Portugal', 'EUR', 1200, 140, 300, 40, 50, 220, 20),
+    'Madrid, Spain': C('Spain', 'EUR', 1150, 140, 290, 55, 50, 230, 15),
+    'Barcelona, Spain': C('Spain', 'EUR', 1250, 140, 300, 45, 50, 240, 15),
+    'Milan, Italy': C('Italy', 'EUR', 1300, 180, 330, 40, 40, 260, 15),
+    'Vienna, Austria': C('Austria', 'EUR', 1100, 190, 320, 30, 60, 260, 15),
+    'Zurich, Switzerland': C('Switzerland', 'CHF', 2400, 200, 520, 90, 350, 450, 30),
+    'Stockholm, Sweden': C('Sweden', 'SEK', 1400, 90, 350, 95, 20, 300, 15),
+    'Copenhagen, Denmark': C('Denmark', 'DKK', 1600, 180, 380, 70, 20, 330, 15),
+    'Warsaw, Poland': C('Poland', 'PLN', 900, 180, 250, 25, 40, 180, 10),
+    'Kraków, Poland': C('Poland', 'PLN', 800, 170, 240, 25, 40, 160, 10),
+    'Prague, Czechia': C('Czechia', 'CZK', 1000, 200, 260, 25, 40, 180, 10),
+    'Bengaluru, India': C('India', 'INR', 300, 50, 150, 40, 40, 100, 10),
+    'Mumbai, India': C('India', 'INR', 450, 60, 170, 40, 40, 120, 10),
+    'Delhi, India': C('India', 'INR', 350, 55, 160, 40, 40, 110, 10),
+    'Hyderabad, India': C('India', 'INR', 280, 50, 140, 35, 35, 90, 10),
+    'São Paulo, Brazil': C('Brazil', 'BRL', 600, 80, 220, 50, 70, 150, 15),
 };
 
+export const IRISH_CITIES = Object.keys(CITY_COST_DATA).filter((c) => c.endsWith(', Ireland'));
+
+// Approximate rates against the euro, for display only.
 export const CURRENCY_FX = {
-    USD: { symbol: '$', rate: 1 },
-    EUR: { symbol: '€', rate: 0.92 },
-    GBP: { symbol: '£', rate: 0.79 },
-    AED: { symbol: 'AED ', rate: 3.67 },
-    SAR: { symbol: 'SAR ', rate: 3.75 },
-    QAR: { symbol: 'QAR ', rate: 3.64 },
-    INR: { symbol: '₹', rate: 83 },
-    SGD: { symbol: 'S$', rate: 1.34 },
-    AUD: { symbol: 'A$', rate: 1.53 },
-    CAD: { symbol: 'C$', rate: 1.36 },
+    EUR: { symbol: '€', rate: 1 },
+    GBP: { symbol: '£', rate: 0.85 },
+    USD: { symbol: '$', rate: 1.08 },
+    CHF: { symbol: 'CHF ', rate: 0.95 },
+    SEK: { symbol: 'SEK ', rate: 11.3 },
+    DKK: { symbol: 'DKK ', rate: 7.46 },
+    PLN: { symbol: 'PLN ', rate: 4.3 },
+    CZK: { symbol: 'CZK ', rate: 25 },
+    INR: { symbol: '₹', rate: 90 },
+    BRL: { symbol: 'R$', rate: 5.9 },
 };
 
 export const ROW_DEFS = [
-    { key: 'rent', label: 'Rent, two bedrooms' },
-    { key: 'utilities', label: 'Utilities and internet' },
+    { key: 'rent', label: 'Rent, one-bedroom flat' },
+    { key: 'utilities', label: 'Energy, bins and internet' },
     { key: 'groceries', label: 'Groceries' },
-    { key: 'transport', label: 'Transport' },
-    { key: 'schooling', label: 'Schooling, one child' },
-    { key: 'healthcare', label: 'Healthcare premiums' },
-    { key: 'dining', label: 'Dining and leisure' },
-    { key: 'help', label: 'Household help' },
+    { key: 'transport', label: 'Public transport' },
+    { key: 'healthcare', label: 'Health insurance' },
+    { key: 'dining', label: 'Eating out and leisure' },
+    { key: 'phone', label: 'Mobile phone' },
 ];
 
-export const fmtMoney = (usdValue, currencyCode) => {
-    const fx = CURRENCY_FX[currencyCode] || CURRENCY_FX.USD;
-    const v = Math.round(usdValue * fx.rate);
-    return fx.symbol + v.toLocaleString('en-US');
+export const fmtMoney = (eurValue, currencyCode) => {
+    const fx = CURRENCY_FX[currencyCode] || CURRENCY_FX.EUR;
+    const v = Math.round(eurValue * fx.rate);
+    return fx.symbol + v.toLocaleString('en-IE');
 };
 
-const pct = (a, b) => (a === 0 ? '—' : (((b - a) / a) * 100 >= 0 ? '+' : '') + Math.round(((b - a) / a) * 100) + '%');
+const pct = (a, b) => (a === 0 ? '–' : (((b - a) / a) * 100 >= 0 ? '+' : '') + Math.round(((b - a) / a) * 100) + '%');
 
 export function costCompare(fromCity, toCity, currencyCode) {
     const from = CITY_COST_DATA[fromCity] || CITY_COST_DATA['Bengaluru, India'];
-    const to = CITY_COST_DATA[toCity] || CITY_COST_DATA['Dubai, United Arab Emirates'];
+    const to = CITY_COST_DATA[toCity] || CITY_COST_DATA['Dublin, Ireland'];
     const rows = ROW_DEFS.map((rd) => ({
         label: rd.label,
         a: fmtMoney(from[rd.key], currencyCode),
@@ -69,6 +86,7 @@ export function costCompare(fromCity, toCity, currencyCode) {
         toTotal: fmtMoney(toTotal, currencyCode),
         deltaPct: pct(fromTotal, toTotal),
         deltaUp: toTotal >= fromTotal,
-        salaryToMatch: fmtMoney(toTotal * 12 * 1.15, currencyCode),
+        // Gross pay that leaves these costs as roughly 70% of take-home (Irish tax and USC taken as about 30%).
+        salaryToMatch: fmtMoney(Math.round((toTotal * 12) / 0.7 / 0.7 / 1000) * 1000, currencyCode),
     };
 }

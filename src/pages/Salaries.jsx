@@ -8,10 +8,10 @@ const CURRENCY_CODES = Object.keys(CURRENCY_FX);
 
 const Salaries = () => {
     const [companies, setCompanies] = useState([]);
-    const [currency, setCurrency] = useState('AED');
+    const [currency, setCurrency] = useState('EUR');
     const [company, setCompany] = useState('');
     const [title, setTitle] = useState('Product Designer');
-    const [seniority, setSeniority] = useState('Senior (8–12 yrs)');
+    const [seniority, setSeniority] = useState('Senior (5–8 yrs)');
 
     useEffect(() => {
         supabase.from('companies').select('id, name').order('name').then(({ data }) => {
@@ -59,7 +59,7 @@ const Salaries = () => {
 
                 <section style={{ border: '1px solid #E7E7EA', borderRadius: 5, background: '#FFFFFF', padding: '20px 22px 24px' }}>
                     <div style={{ fontSize: 16, fontWeight: 700 }}>Salaries for <span style={{ color: '#C07C05' }}>{title || 'this role'}</span> at <span style={{ color: '#C07C05' }}>{company}</span></div>
-                    <div style={{ fontSize: 12.5, lineHeight: 1.65, color: '#5C5F66', marginTop: 8, maxWidth: 780 }}>Estimated from role, seniority and company profile — shown live as you change any field above.</div>
+                    <div style={{ fontSize: 12.5, lineHeight: 1.65, color: '#5C5F66', marginTop: 8, maxWidth: 780 }}>An estimate for Ireland from role family, level and location, not reported pay. Use it to sanity-check an offer, then compare with published surveys.</div>
 
                     <div style={{ display: 'flex', alignItems: 'flex-end', gap: 22, flexWrap: 'wrap', marginTop: 22, paddingBottom: 20, borderBottom: '1px solid #F0F0F2' }}>
                         <div>
@@ -71,12 +71,8 @@ const Salaries = () => {
                             <div style={{ fontSize: 15, fontWeight: 600, marginTop: 6 }}>{result.rangeLabel}</div>
                         </div>
                         <div style={{ borderLeft: '1px solid #EDEDEF', paddingLeft: 22 }}>
-                            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9.5, letterSpacing: '0.12em', color: '#8C8F96' }}>SAMPLE</div>
-                            <div style={{ fontSize: 15, fontWeight: 600, marginTop: 6 }}>{result.sample} reports</div>
-                        </div>
-                        <div style={{ borderLeft: '1px solid #EDEDEF', paddingLeft: 22 }}>
-                            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9.5, letterSpacing: '0.12em', color: '#8C8F96' }}>YEAR ON YEAR</div>
-                            <div style={{ fontSize: 15, fontWeight: 600, marginTop: 6, color: result.yoyUp ? '#2E7D53' : '#B4483A' }}>{result.yoy}</div>
+                            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9.5, letterSpacing: '0.12em', color: '#8C8F96' }}>BASIS</div>
+                            <div style={{ fontSize: 15, fontWeight: 600, marginTop: 6 }}>Estimate, base salary</div>
                         </div>
                     </div>
 

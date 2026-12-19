@@ -49,3 +49,10 @@ export function personName(name, subtitle) {
 
 export const initials = (name) => (name || '?').split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
 export const avatarTint = (name) => ['#FFE9B8', '#DDEBFF', '#E3F4E9', '#F6E1F0'][String(name || '').length % 4];
+
+// "€58k – €70k · Hybrid" for a job card or header; empty when a listing has neither.
+export const payAndMode = (j) => {
+    const k = (n) => `€${Math.round(n / 1000)}k`;
+    const pay = j?.salary_min && j?.salary_max ? `${k(j.salary_min)} – ${k(j.salary_max)}` : '';
+    return [pay, j?.work_mode, j?.job_type && j.job_type !== 'Full-time' ? j.job_type : ''].filter(Boolean).join(' · ');
+};
