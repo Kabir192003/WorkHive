@@ -30,6 +30,7 @@ import Alumni from './pages/Alumni';
 import Internships from './pages/Internships';
 import Events from './pages/Events';
 import About from './pages/About';
+import Endorse from './pages/Endorse';
 
 const App = () => (
     <AuthProvider>
@@ -37,6 +38,7 @@ const App = () => (
         <HashRouter>
             <Routes>
                 <Route path="/login" element={<Login />} />
+                <Route path="/endorse/:token" element={<Endorse />} />
                 <Route element={<ProtectedRoute><Chrome /></ProtectedRoute>}>
                     <Route path="/" element={<Home />} />
                     <Route path="/why-work-hive" element={<WhyWorkHive />} />
