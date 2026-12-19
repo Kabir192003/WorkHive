@@ -2,10 +2,10 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const STATS = [
-    { value: '128k', label: 'Verified professionals in the Gulf and South Asia' },
-    { value: '4,200', label: 'Companies with employee-submitted ratings' },
-    { value: '61%', label: 'Of endorsed applications reach a first interview' },
-    { value: '2.3 days', label: 'Median time for an endorsement to come back' },
+    { value: '1,000+', label: 'Tech roles across Ireland and Europe' },
+    { value: 'Junior to director', label: 'Every level, from graduate to head of' },
+    { value: '3', label: 'Questions in every endorsement' },
+    { value: '0', label: 'Accounts needed to endorse someone' },
 ];
 const STEPS = [
     { n: '01', title: 'Ask someone who knows the work', body: 'Pick a role, and Work Hive shows who in your network has worked with that team. You ask them, not a stranger.' },
@@ -13,16 +13,16 @@ const STEPS = [
     { n: '03', title: 'The recruiter sees the source', body: 'Every claim on your profile is attributed to a named person and a shared project, so it can be weighed rather than assumed.' },
 ];
 const HUBS = [
-    { city: 'Dubai', meta: '3,140 OPEN ROLES', note: 'Retail, telecom and logistics hiring hardest.', photo: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=60' },
-    { city: 'Riyadh', meta: '2,480 OPEN ROLES', note: 'Giga-project programme and delivery roles.', photo: 'https://images.unsplash.com/photo-1578894381163-e72c17f2d45f?auto=format&fit=crop&w=800&q=60' },
-    { city: 'Bengaluru', meta: '5,910 OPEN ROLES', note: 'Platform engineering and design systems.', photo: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=800&q=60' },
-    { city: 'Singapore', meta: '1,760 OPEN ROLES', note: 'Regional commercial and finance leadership.', photo: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=60' },
+    { city: 'Dublin', meta: 'SOFTWARE · DATA · PRODUCT', note: 'The biggest tech hub in Ireland, from start-ups to European headquarters.', tint: '#1F6F5C' },
+    { city: 'Cork', meta: 'ENGINEERING · SECURITY', note: 'Software, cybersecurity and hardware engineering.', tint: '#B4483A' },
+    { city: 'Galway', meta: 'MEDTECH · SOFTWARE', note: 'Medical technology and software teams on the west coast.', tint: '#2455C6' },
+    { city: 'Limerick', meta: 'ENGINEERING · IT', note: 'Manufacturing software, IT services and a growing start-up scene.', tint: '#7A3B86' },
 ];
 const TOOLS = [
-    { title: 'Company Ratings', body: 'Scores from verified current and former employees, with tenure attached.', to: '/ratings' },
-    { title: 'Salaries', body: 'Self-reported total cash by seniority, refreshed every quarter.', to: '/salaries' },
+    { title: 'Company Ratings', body: 'How companies score on pay, benefits, culture and progression.', to: '/ratings' },
+    { title: 'Salaries', body: 'Estimated base pay in Ireland by role and level, from graduate to director.', to: '/salaries' },
     { title: 'Cost of Living', body: 'What a move actually costs, category by category.', to: '/cost' },
-    { title: 'Relocation', body: 'One-off costs and a checklist for the first ninety days.', to: '/relocation' },
+    { title: 'Relocation', body: 'One-off costs of moving to Ireland, including permit and registration fees.', to: '/relocation' },
 ];
 
 const Home = () => {
@@ -76,7 +76,7 @@ const Home = () => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginTop: 16 }}>
                     {HUBS.map((hb) => (
                         <div key={hb.city} onClick={() => navigate('/search')} style={{ border: '1px solid #E7E7EA', borderRadius: 5, overflow: 'hidden', cursor: 'pointer', background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
-                            <img src={hb.photo} alt={hb.city} style={{ width: '100%', height: 150, objectFit: 'cover', flex: 'none' }} />
+                            <div aria-hidden="true" style={{ height: 150, flex: 'none', background: `linear-gradient(135deg, ${hb.tint}, #23262C)`, display: 'flex', alignItems: 'flex-end', padding: 16, color: '#FFFFFF', fontSize: 30, fontWeight: 800, letterSpacing: '-0.02em' }}>{hb.city}</div>
                             <div style={{ padding: '14px 16px 16px', flex: 1 }}>
                                 <div style={{ fontSize: 15.5, fontWeight: 700 }}>{hb.city}</div>
                                 <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9.5, color: '#C07C05', letterSpacing: '0.1em', marginTop: 5 }}>{hb.meta}</div>

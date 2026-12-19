@@ -3,7 +3,7 @@ import React from 'react';
 const VALUES = [
     { title: 'Evidence over assertion', body: 'A claim on a profile is only as good as who is willing to put their name behind it.' },
     { title: 'Attribution, always', body: 'Every rating, salary figure and endorsement carries who gave it and when.' },
-    { title: 'Built for the region', body: 'Relocation, cost of living and visa mechanics are modelled for the Gulf and South Asia specifically, not bolted on from a US product.' },
+    { title: 'Built for Ireland', body: 'Salaries, cost of living and relocation are modelled for Ireland and Europe, including Irish permit and registration fees, not bolted on from a US product.' },
 ];
 
 const WhyWorkHive = () => (

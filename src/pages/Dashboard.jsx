@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { personName } from '../lib/jobCopy';
 import { useAuth } from '../context/AuthContext';
+import EndorsementRequests from '../components/EndorsementRequests';
 
 const STATUS_STYLE = {
     applied: { label: 'Applied direct', color: '#6B6E75', bg: '#F2F2F4' },
@@ -45,7 +46,7 @@ const Dashboard = () => {
                     act: t.type === 'endorsement' ? (t.status === 'accepted' ? 'accepted your request' : t.status === 'declined' ? 'declined your request' : 'was asked to endorse') : 'sent a message',
                     detail: t.counterpart_subtitle,
                     when: t.created_at,
-                    state: t.status === 'accepted' ? 'Complete' : t.status === 'declined' ? 'Closed' : 'Waiting',
+                    state: t.type !== 'endorsement' ? (t.unread ? 'New' : 'Read') : t.status === 'accepted' ? 'Complete' : t.status === 'declined' ? 'Closed' : 'Waiting',
                     color: t.status === 'accepted' ? '#2E7D53' : t.status === 'declined' ? '#B4483A' : '#9A6A00',
                     bg: t.status === 'accepted' ? '#EAF6EF' : t.status === 'declined' ? '#FBEDEB' : '#FFF6E2',
                 })),
@@ -80,6 +81,8 @@ const Dashboard = () => {
                 </div>
                 <button onClick={() => navigate('/search')} style={{ border: 0, background: '#F9AD16', color: '#241A00', padding: '12px 22px', borderRadius: 3, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>Search jobs</button>
             </div>
+
+            <EndorsementRequests />
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 20, alignItems: 'start' }}>
                 <section style={{ border: '1px solid #E7E7EA', borderRadius: 5, background: '#FFFFFF', padding: '20px 22px 22px' }}>

@@ -1,42 +1,41 @@
-import { CURRENCY_FX, fmtMoney } from './costData';
+import { fmtMoney } from './costData';
 
 const hashStr = (str) => { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return Math.abs(h); };
 
+// Approximate base salaries for Irish tech roles, in EUR. An estimate from level and
+// role family, not reported pay: the page says so.
 export const SENIORITY_BANDS = [
-    { label: 'Entry (0–3 yrs)', base: 90000 },
-    { label: 'Mid (4–7 yrs)', base: 160000 },
-    { label: 'Senior (8–12 yrs)', base: 260000 },
-    { label: 'Lead (12–16 yrs)', base: 360000 },
-    { label: 'Principal (16+ yrs)', base: 480000 },
+    { label: 'Graduate (0–1 yrs)', base: 36000 },
+    { label: 'Junior (1–3 yrs)', base: 45000 },
+    { label: 'Mid-level (3–5 yrs)', base: 60000 },
+    { label: 'Senior (5–8 yrs)', base: 80000 },
+    { label: 'Lead / Staff (8+ yrs)', base: 100000 },
+    { label: 'Principal / Manager', base: 115000 },
+    { label: 'Head of / Director', base: 140000 },
 ];
 
-// Deterministic (same inputs always give the same numbers) but genuinely
-// live — every field change recomputes instantly, unlike the source
-// prototype's static decorative figures.
+const FAMILY = [
+    [/(machine learning|ml |ai |data scien)/i, 1.1], [/(security|cyber|cloud|devops|sre|platform|architect)/i, 1.06],
+    [/(engineer|developer)/i, 1.0], [/(product manager)/i, 1.02], [/(design|ux|ui|research)/i, 0.92],
+    [/(analyst|qa|test|scrum|project|support|administrator)/i, 0.85],
+];
+const familyFactor = (title) => (FAMILY.find(([re]) => re.test(title || '')) || [null, 0.95])[1];
+const regionFactor = (company) => (/(cork|galway|limerick|waterford|athlone)/i.test(company || '') ? 0.92 : 1);
+
 export function salaryEstimate(companyName, title, seniorityLabel, currencyCode) {
-    const band = SENIORITY_BANDS.find((b) => b.label === seniorityLabel) || SENIORITY_BANDS[1];
+    const band = SENIORITY_BANDS.find((b) => b.label === seniorityLabel) || SENIORITY_BANDS[2];
     const seed = hashStr((companyName || '') + '|' + (title || '') + '|' + seniorityLabel);
-    const spreadPct = 8 + (seed % 10); // ±8-17%
-    const medianUsd = Math.round((band.base * (0.92 + (seed % 17) / 100)) / 1000) * 1000;
-    const lowUsd = Math.round((medianUsd * (1 - spreadPct / 100)) / 1000) * 1000;
-    const highUsd = Math.round((medianUsd * (1 + spreadPct / 100)) / 1000) * 1000;
-    const sample = 20 + (seed % 380);
-    const yoy = -4 + (seed % 15);
+    const f = familyFactor(title) * regionFactor(companyName);
+    const median = Math.round((band.base * f * (0.96 + (seed % 9) / 100)) / 1000) * 1000;
+    const spread = 0.12;
     return {
-        medianLabel: fmtMoney(medianUsd, currencyCode),
-        rangeLabel: `${fmtMoney(lowUsd, currencyCode)} – ${fmtMoney(highUsd, currencyCode)}`,
-        sample,
-        yoy: (yoy >= 0 ? '+' : '') + yoy + '%',
-        yoyUp: yoy >= 0,
-        bands: SENIORITY_BANDS.map((b, i) => {
-            const m = hashStr((companyName || '') + b.label);
-            const bMedian = Math.round((b.base * (0.9 + (m % 20) / 100)));
-            return {
-                label: b.label,
-                current: b.label === seniorityLabel,
-                medianLabel: fmtMoney(bMedian, currencyCode),
-                pct: 8 + i * 18 + (m % 8),
-            };
-        }),
+        medianLabel: fmtMoney(median, currencyCode),
+        rangeLabel: `${fmtMoney(Math.round(median * (1 - spread) / 1000) * 1000, currencyCode)} – ${fmtMoney(Math.round(median * (1 + spread) / 1000) * 1000, currencyCode)}`,
+        bands: SENIORITY_BANDS.map((b, i) => ({
+            label: b.label,
+            current: b.label === seniorityLabel,
+            medianLabel: fmtMoney(Math.round((b.base * f) / 1000) * 1000, currencyCode),
+            pct: 6 + i * 14,
+        })),
     };
 }

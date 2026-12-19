@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
-import { jobBlurb } from '../lib/jobCopy';
+import { jobBlurb, payAndMode } from '../lib/jobCopy';
 import { useAuth } from '../context/AuthContext';
 import EndorsementModal from '../components/EndorsementModal';
 
@@ -47,6 +47,7 @@ const JobDetail = () => {
                     <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: '0.14em', color: '#FFC94D' }}>{job.posted_label}</div>
                     <div style={{ fontSize: 30, fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.02em', marginTop: 6 }}>{job.title}</div>
                     <div onClick={() => navigate(`/company/${job.company_id}`)} style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)', marginTop: 6, cursor: 'pointer' }}>{job.company} · {job.location}</div>
+                    {payAndMode(job) && <div style={{ fontSize: 15, fontWeight: 700, color: '#FFFFFF', marginTop: 8 }}>{payAndMode(job)}</div>}
                 </div>
             </div>
 

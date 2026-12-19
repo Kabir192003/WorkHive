@@ -57,7 +57,7 @@ const Ratings = () => {
             <div style={{ padding: '26px 28px 40px' }}>
                 <section style={{ border: '1px solid #E7E7EA', borderRadius: 5, background: '#FFFFFF', padding: '20px 22px 24px', maxWidth: 900 }}>
                     <div style={{ fontSize: 17, fontWeight: 700 }}>Company Ratings for <span style={{ color: '#C07C05' }}>{selected.name}</span></div>
-                    <div style={{ fontSize: 12.5, lineHeight: 1.65, color: '#5C5F66', marginTop: 8 }}>Ratings are submitted by verified current and former employees.</div>
+                    <div style={{ fontSize: 12.5, lineHeight: 1.65, color: '#5C5F66', marginTop: 8 }}>How each company scores across six areas, from compensation to career progression.</div>
 
                     <div style={{ display: 'flex', gap: 2, marginTop: 18, overflowX: 'auto', borderBottom: '1px solid #E7E7EA' }}>
                         {RATING_TABS.map((t) => (
@@ -74,7 +74,7 @@ const Ratings = () => {
                             <div style={{ display: 'flex', gap: 3, marginTop: 8 }}>
                                 {[1, 2, 3, 4, 5].map((i) => <span key={i} style={{ width: 22, height: 22, borderRadius: 2, background: i <= Math.round(breakdown.score) ? '#F9AD16' : '#EDEDEF' }} />)}
                             </div>
-                            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#8C8F96', marginTop: 7, letterSpacing: '0.06em' }}>{breakdown.reviewCount} REVIEWS</div>
+                            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#8C8F96', marginTop: 7, letterSpacing: '0.06em' }}>SIX AREAS RATED</div>
                         </div>
                         <div>
                             <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>Distribution of ratings</div>
