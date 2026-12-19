@@ -22,9 +22,9 @@ const Chrome = () => {
         <div style={{ minHeight: '100vh', background: '#FFFFFF', display: 'flex', flexDirection: 'column' }}>
 
                 {/* utility bar */}
-                <div style={{ display: 'flex', alignItems: 'stretch', background: '#F2F2F3', borderBottom: '1px solid #E3E3E6', minHeight: 46 }}>
-                    <div style={{ width: 128, flex: 'none' }} />
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 2, flex: 'none' }}>
+                <div className="wh-util" style={{ display: 'flex', alignItems: 'stretch', background: '#F2F2F3', borderBottom: '1px solid #E3E3E6', minHeight: 46 }}>
+                    <div className="wh-util-spacer" style={{ width: 128, flex: 'none' }} />
+                    <div className="wh-util-sections" style={{ display: 'flex', alignItems: 'center', gap: 2, flex: 'none' }}>
                         {['HOME', 'CAREERS', 'INSIGHTS'].map((label) => {
                             const active = label === topSection;
                             return (
@@ -53,7 +53,7 @@ const Chrome = () => {
                             )}
                         </div>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 14px', flex: 'none', marginLeft: 'auto' }}>
+                    <div className="wh-util-account" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '0 14px', flex: 'none', marginLeft: 'auto' }}>
                         <button onClick={() => navigate('/search')} title="Search open roles" style={{ border: 0, background: AMBER, color: '#241A00', fontSize: 11.5, fontWeight: 700, padding: '8px 16px', borderRadius: 999, cursor: 'pointer', whiteSpace: 'nowrap' }}>Search Jobs</button>
                         <div style={{ width: 1, height: 20, background: '#DCDCDF', flex: 'none' }} />
                         <div onClick={() => navigate('/profile')} title="Your profile" style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 10px 5px 5px', borderRadius: 999, cursor: 'pointer' }}>
@@ -79,7 +79,7 @@ const Chrome = () => {
                 </div>
 
                 {/* logo + section nav */}
-                <div style={{ display: 'flex', alignItems: 'stretch', borderBottom: '1px solid #E3E3E6', position: 'relative', zIndex: 3 }}>
+                <div className="wh-subbar" style={{ display: 'flex', alignItems: 'stretch', borderBottom: '1px solid #E3E3E6', position: 'relative', zIndex: 3 }}>
                     <div style={{ flex: 'none', position: 'relative', display: 'flex', alignItems: 'center', paddingLeft: 22 }}>
                         <Link to="/" aria-label="Work Hive home" style={{ padding: '8px 12px', background: 'linear-gradient(160deg, #FFC02E 0%, #F79E1B 55%, #EE7D0E 100%)', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 3, cursor: 'pointer', textDecoration: 'none' }}>
                             <svg viewBox="0 0 48 40" width="26" height="22" aria-hidden="true">
@@ -93,7 +93,7 @@ const Chrome = () => {
                             <div style={{ fontSize: 12.5, fontWeight: 700, color: '#FFFFFF', letterSpacing: '0.01em' }}>Work Hive</div>
                         </Link>
                     </div>
-                    <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 26, padding: '0 24px', overflowX: 'auto' }}>
+                    <div className="wh-subnav" style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 26, padding: '0 24px', overflowX: 'auto' }}>
                         {subNav.map(([label, target]) => {
                             const isActive = pathname === target;
                             return (

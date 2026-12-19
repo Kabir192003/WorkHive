@@ -22,6 +22,7 @@ const Search = () => {
     const [facetSelections, setFacetSelections] = useState({});
     const [facetOpen, setFacetOpen] = useState(null);
     const [assisted, setAssisted] = useState(false);
+    const [showFilters, setShowFilters] = useState(false);
     const [matches, setMatches] = useState(() => Object.fromEntries(MATCH_TOGGLE_LABELS.map((l) => [l, true])));
     const [heroQuery, setHeroQuery] = useState({ title: '', location: '', industry: '' });
     const [appliedQuery, setAppliedQuery] = useState({ title: '', location: '', industry: '' });
@@ -118,9 +119,9 @@ const Search = () => {
     const resultsMeta = `${filteredJobs.length} RESULT${filteredJobs.length === 1 ? '' : 'S'} · UAE, KSA, QATAR`;
 
     return (
-        <div style={{ display: 'grid', gridTemplateColumns: '228px minmax(0, 1fr)', alignItems: 'start' }}>
+        <div className={`wh-search-layout${showFilters ? ' wh-filters-open' : ''}`} style={{ display: 'grid', gridTemplateColumns: '228px minmax(0, 1fr)', alignItems: 'start' }}>
             {/* refine rail */}
-            <aside style={{ background: '#33363C', minHeight: 940, padding: '18px 0 40px', position: 'sticky', top: 0 }}>
+            <aside className="wh-refine" style={{ background: '#33363C', minHeight: 940, padding: '18px 0 40px', position: 'sticky', top: 0 }}>
                 <div style={{ padding: '0 18px 12px', display: 'flex', alignItems: 'baseline', gap: 8 }}>
                     <span style={{ flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 9.5, letterSpacing: '0.16em', color: '#9EA1A8' }}>REFINE SEARCH</span>
                     {hasAnyFacet && <a href="#0" onClick={(e) => { e.preventDefault(); clearFacets(); }} style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, letterSpacing: '0.08em', color: '#FFC94D' }}>CLEAR</a>}
@@ -179,6 +180,8 @@ const Search = () => {
                     </form>
                 </div>
 
+                <button type="button" className="wh-filter-toggle" onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters}>{showFilters ? 'Hide filters' : `Filters${hasAnyFacet ? ' (on)' : ''}`}</button>
+
                 {/* results header */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', padding: '20px 28px 4px' }}>
                     <div>
@@ -202,7 +205,7 @@ const Search = () => {
                 )}
 
                 {/* job cards */}
-                <div style={{ padding: '16px 28px 34px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 18 }}>
+                <div className="wh-results" style={{ padding: '16px 28px 34px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 18 }}>
                     {filteredJobs.map((j) => (
                         <article key={j.id} style={{ border: '1px solid #E7E7EA', borderRadius: 5, padding: '18px 18px 16px', display: 'flex', flexDirection: 'column', gap: 12, background: '#FFFFFF', boxShadow: '0 1px 2px rgba(20,22,28,0.04)' }}>
                             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>

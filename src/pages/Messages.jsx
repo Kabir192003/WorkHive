@@ -76,7 +76,7 @@ const Messages = () => {
     };
 
     return (
-        <div style={{ display: 'grid', gridTemplateColumns: '320px minmax(0, 1fr)', alignItems: 'start', minHeight: 640 }}>
+        <div className="wh-msg-layout" style={{ display: 'grid', gridTemplateColumns: '320px minmax(0, 1fr)', alignItems: 'start', minHeight: 640 }}>
             <aside style={{ borderRight: '1px solid #E7E7EA' }}>
                 <div style={{ display: 'flex', borderBottom: '1px solid #E7E7EA' }}>
                     {['Endorsement Requests', 'Messages'].map((label) => (

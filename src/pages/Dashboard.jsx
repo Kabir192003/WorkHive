@@ -81,7 +81,7 @@ const Dashboard = () => {
                 <button onClick={() => navigate('/search')} style={{ border: 0, background: '#F9AD16', color: '#241A00', padding: '12px 22px', borderRadius: 3, fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>Search jobs</button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20, alignItems: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: 20, alignItems: 'start' }}>
                 <section style={{ border: '1px solid #E7E7EA', borderRadius: 5, background: '#FFFFFF', padding: '20px 22px 22px' }}>
                     <div style={{ fontSize: 15, fontWeight: 600 }}>Your Endorsement Score</div>
                     <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, marginTop: 12 }}>
@@ -127,7 +127,7 @@ const Dashboard = () => {
             <section style={{ border: '1px solid #E7E7EA', borderRadius: 5, background: '#FFFFFF', padding: '20px 22px 22px' }}>
                 <div style={{ fontSize: 15, fontWeight: 600 }}>Applications in flight</div>
                 <div style={{ marginTop: 14, border: '1px solid #EDEDEF', borderRadius: 4, overflow: 'hidden' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1fr) 120px 130px', background: '#F6F6F7', borderBottom: '1px solid #E7E7EA' }}>
+                    <div className="wh-apps-row" className="wh-apps-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.5fr) minmax(0, 1fr) 120px 130px', background: '#F6F6F7', borderBottom: '1px solid #E7E7EA' }}>
                         <div style={{ padding: '11px 14px', fontFamily: "'IBM Plex Mono', monospace", fontSize: 9.5, letterSpacing: '0.12em', color: '#6B6E75' }}>ROLE</div>
                         <div style={{ padding: '11px 14px', fontFamily: "'IBM Plex Mono', monospace", fontSize: 9.5, letterSpacing: '0.12em', color: '#6B6E75' }}>STAGE</div>
                         <div style={{ padding: '11px 14px', fontFamily: "'IBM Plex Mono', monospace", fontSize: 9.5, letterSpacing: '0.12em', color: '#6B6E75' }}>ROUTE</div>

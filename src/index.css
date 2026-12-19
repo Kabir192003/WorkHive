@@ -18,3 +18,29 @@ input::placeholder { color: #A7A9AE; }
 
 /* Narrow laptops: the account shortcuts drop their labels (icons keep a title) so the bar never scrolls sideways */
 @media (max-width: 1180px) { .wh-toplabel { display: none; } }
+
+/* ---- Phones: the desktop chrome stacks instead of scrolling sideways ---- */
+@media (max-width: 760px) {
+  .wh-util { flex-wrap: wrap; }
+  .wh-util-spacer { display: none; }
+  .wh-util-sections { flex: 1 1 auto !important; min-width: 0; overflow-x: auto; }
+  .wh-util-account { width: 100%; margin-left: 0 !important; justify-content: space-between; padding: 6px 12px !important; border-top: 1px solid #E3E3E6; }
+  .wh-toplabel { display: none; }
+  .wh-subnav { gap: 18px !important; padding: 0 12px !important; }
+  .wh-subnav::-webkit-scrollbar { display: none; }
+}
+.wh-filter-toggle { display: none; }
+@media (max-width: 760px) {
+  .wh-search-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .wh-refine { display: none; position: static !important; min-height: 0 !important; }
+  .wh-filters-open .wh-refine { display: block; grid-row: 2; }
+  .wh-filter-toggle { display: block; margin: 12px 16px 0; padding: 10px 14px; border: 1px solid #D8D9DD; background: #FFFFFF; border-radius: 3px; font-size: 13px; font-weight: 600; min-height: 44px; }
+  .wh-searchbar { grid-template-columns: minmax(0, 1fr) !important; }
+  .wh-searchbar > label { border-right: 0 !important; border-bottom: 1px solid #EFE7D4; }
+  .wh-results { padding: 14px 16px 28px !important; }
+  .wh-msg-layout, .wh-two-col { grid-template-columns: minmax(0, 1fr) !important; }
+  .wh-two-col { padding: 18px 16px 32px !important; }
+  .wh-apps-row { grid-template-columns: minmax(0, 1fr) auto !important; }
+  .wh-apps-row > :nth-child(3) { display: none; }
+  .wh-apps-row > :nth-child(2) { display: none; }
+}

@@ -50,7 +50,7 @@ const JobDetail = () => {
                 </div>
             </div>
 
-            <div style={{ padding: '26px 28px 40px', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 320px', gap: 20, alignItems: 'start' }}>
+            <div className="wh-two-col" style={{ padding: '26px 28px 40px', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 320px', gap: 20, alignItems: 'start' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
                     <section style={{ border: '1px solid #E7E7EA', borderRadius: 5, background: '#FFFFFF', padding: '20px 22px 22px' }}>
                         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
