@@ -30,10 +30,13 @@ const Search = () => {
 
     useEffect(() => {
         (async () => {
-            const { data: jobRows } = await supabase
-                .from('jobs')
-                .select('*, companies(name)')
-                .order('created_at' in {} ? 'id' : 'id');
+            // The API returns at most 1,000 rows per request, so read the listing in pages.
+            const jobRows = [];
+            for (let from = 0; ; from += 1000) {
+                const { data } = await supabase.from('jobs').select('*, companies(name)').order('id').range(from, from + 999);
+                jobRows.push(...(data || []));
+                if (!data || data.length < 1000) break;
+            }
             const flat = (jobRows || []).map((j) => ({ ...j, company: j.companies?.name }));
             setJobs(flat);
 

@@ -187,7 +187,7 @@ REQ = {
 WORK_MODE = [('Hybrid', 0.55), ('On-site', 0.2), ('Remote', 0.25)]
 JOB_TYPE = [('Full-time', 0.86), ('Contract', 0.09), ('Part-time', 0.02), ('Internship', 0.03)]
 RELOC = [('Critical Skills permit sponsored', 0.3), ('EU/EEA right to work required', 0.45), ('Stamp 1G and Stamp 4 welcome', 0.25)]
-OPENERS = ['Join {co} to work on {what}.', '{co} is hiring to grow {what}.', 'At {co}, you will own part of {what}.', 'Help {co} take {what} to the next stage.']
+OPENERS = ['Join {co} to work on {what}.', '{co} is hiring to grow {what}.', 'At {co}, you will own part of {what}.', 'Help {co} grow {what}.']
 EXTRAS = ['The team is {n} people and ships every week.', 'You will report to the {lead}.', 'Expect a mix of new builds and improving what already works.',
           'Training budget and conference time are part of the role.', 'The team works across Ireland and mainland Europe.', 'Flexible hours and a quiet-time policy for deep work.']
 
@@ -243,3 +243,14 @@ from collections import Counter
 print(Counter(j['seniority'] for j in jobs))
 print(Counter(j['func'] for j in jobs).most_common())
 print(Counter(j['loc'].split(',')[0] for j in jobs).most_common(8))
+
+# JSON copies for loading through the API (same data as the SQL files).
+import json
+with open(os.path.join(OUT, 'companies.json'), 'w') as f:
+    json.dump([dict(slug=c['slug'], name=c['name'], sector=(c['industry'] + ' · ' + c['loc']).upper(), industry=c['industry'], company_type=c['ctype'],
+                    location=c['loc'], size=c['size'], rating=c['rating'], rating_bucket=c['bucket'], about=c['about']) for c in companies], f)
+with open(os.path.join(OUT, 'jobs.json'), 'w') as f:
+    json.dump([dict(slug=j['slug'], title=j['title'], location=j['loc'], posted_label=j['posted'], blurb=j['blurb'], skills=j['skills'], job_type=j['jtype'],
+                    seniority=j['seniority'], experience=j['exp'], relocation=j['reloc'], company_type=j['ctype'], company_size=j['csize'], date_bucket=j['bucket'],
+                    job_function=j['func'], industry=j['industry'], company_rating_bucket=j['rbucket'], responsibilities=j['resp'], requirements=j['req'],
+                    salary_min=j['smin'], salary_max=j['smax'], work_mode=j['mode']) for j in jobs], f)

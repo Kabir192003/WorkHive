@@ -46,7 +46,7 @@ const Dashboard = () => {
                     act: t.type === 'endorsement' ? (t.status === 'accepted' ? 'accepted your request' : t.status === 'declined' ? 'declined your request' : 'was asked to endorse') : 'sent a message',
                     detail: t.counterpart_subtitle,
                     when: t.created_at,
-                    state: t.status === 'accepted' ? 'Complete' : t.status === 'declined' ? 'Closed' : 'Waiting',
+                    state: t.type !== 'endorsement' ? (t.unread ? 'New' : 'Read') : t.status === 'accepted' ? 'Complete' : t.status === 'declined' ? 'Closed' : 'Waiting',
                     color: t.status === 'accepted' ? '#2E7D53' : t.status === 'declined' ? '#B4483A' : '#9A6A00',
                     bg: t.status === 'accepted' ? '#EAF6EF' : t.status === 'declined' ? '#FBEDEB' : '#FFF6E2',
                 })),

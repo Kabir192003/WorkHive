@@ -30,7 +30,8 @@ const Endorse = () => {
         setState(data === 'declined' ? 'declined' : data === 'completed' ? 'done' : 'answered');
     };
 
-    const first = (req?.candidate_name || 'They').split(' ')[0];
+    const candidate = (req?.candidate_name || '').trim();
+    const first = (candidate || 'They').split(' ')[0];
     const wrap = (children) => (
         <main style={{ minHeight: '100vh', background: '#F7F7F8', padding: '28px 16px 48px' }}>
             <div style={{ maxWidth: 560, margin: '0 auto' }}>
@@ -52,7 +53,7 @@ const Endorse = () => {
     const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
     return wrap(
         <form onSubmit={(e) => { e.preventDefault(); send(false); }}>
-            <h1 style={{ fontSize: 22, lineHeight: 1.3, margin: 0 }}>Hi {req.endorser_name.split(' ')[0]}, {req.candidate_name || 'a colleague'} asked for your endorsement</h1>
+            <h1 style={{ fontSize: 22, lineHeight: 1.3, margin: 0 }}>Hi {req.endorser_name.split(' ')[0]}, {candidate || 'a colleague'} asked for your endorsement</h1>
             <p style={{ color: '#4B4E55', lineHeight: 1.6, margin: '10px 0 0' }}>
                 {req.job_title ? <>They're applying for <b>{req.job_title}</b>{req.company ? <> at <b>{req.company}</b></> : null}. </> : null}
                 They described you as: <i>{req.relationship}</i>.
